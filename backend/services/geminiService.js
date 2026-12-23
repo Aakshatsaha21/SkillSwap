@@ -1,7 +1,11 @@
 import { GoogleGenAI } from '@google/genai';
 
 const MODEL_NAME = 'gemini-helium';
+<<<<<<< HEAD
 const REQUEST_TIMEOUT_MS = 40000;
+=======
+const REQUEST_TIMEOUT_MS = 20000;
+>>>>>>> fcb60b8 (First commit)
 
 let aiClient = null;
 
@@ -41,6 +45,7 @@ async function runWithTimeout(promise, timeoutMs = REQUEST_TIMEOUT_MS) {
   }
 }
 
+<<<<<<< HEAD
 function stripJsonFences(raw) {
   return String(raw || '')
     .trim()
@@ -79,6 +84,8 @@ function isRetryableError(err) {
   return status === 429 || status === 500 || status === 502 || status === 503 || status === 504;
 }
 
+=======
+>>>>>>> fcb60b8 (First commit)
 async function generateStructuredJson({ systemInstruction, prompt, schema }) {
   const ai = getGeminiClient();
   if (!ai) {
@@ -90,6 +97,7 @@ async function generateStructuredJson({ systemInstruction, prompt, schema }) {
     throw err;
   }
 
+<<<<<<< HEAD
   let lastErr;
   for (let attempt = 0; attempt < 2; attempt += 1) {
     try {
@@ -134,6 +142,38 @@ async function generateStructuredJson({ systemInstruction, prompt, schema }) {
     }
   }
   throw normalizeAiError(lastErr);
+=======
+  const call = ai.interactions.create({
+    model: MODEL_NAME,
+    system_instruction: systemInstruction,
+    input: prompt,
+    store: false,
+    generation_config: { thinking_level: 'low' },
+    response_format: {
+      type: 'text',
+      mime_type: 'application/json',
+      schema,
+    },
+  });
+
+  const interaction = await runWithTimeout(call);
+  const raw = interaction.output_text?.trim();
+  if (!raw) {
+    const err = new Error('Empty response received from Gemini.');
+    err.statusCode = 502;
+    err.code = 'AI_EMPTY_RESPONSE';
+    throw err;
+  }
+
+  try {
+    return JSON.parse(raw);
+  } catch {
+    const err = new Error('Malformed JSON response from Gemini.');
+    err.statusCode = 502;
+    err.code = 'AI_PARSE_ERROR';
+    throw err;
+  }
+>>>>>>> fcb60b8 (First commit)
 }
 
 export async function explainSkillMatch(currentUser, partnerUser, matchResult) {

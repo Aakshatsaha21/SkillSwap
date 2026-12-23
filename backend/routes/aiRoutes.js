@@ -143,6 +143,7 @@ router.post('/learning-roadmap', async (req, res, next) => {
       });
     }
 
+<<<<<<< HEAD
     try {
       const ai = await generateLearningRoadmap(currentUser, targetSkill, partnerUser);
       return res.json({
@@ -158,6 +159,15 @@ router.post('/learning-roadmap', async (req, res, next) => {
         code: aiErr.code || 'AI_UPSTREAM_ERROR',
       });
     }
+=======
+    const ai = await generateLearningRoadmap(currentUser, targetSkill, partnerUser);
+    return res.json({
+      aiAvailable: true,
+      provider: 'gemini-helium',
+      targetSkill,
+      roadmap: ai,
+    });
+>>>>>>> fcb60b8 (First commit)
   } catch (err) {
     return next(err);
   }
@@ -179,6 +189,7 @@ router.post('/profile-suggestions', async (req, res, next) => {
       });
     }
 
+<<<<<<< HEAD
     try {
       const suggestions = await generateProfileSuggestions(currentUser);
       return res.json({
@@ -193,6 +204,14 @@ router.post('/profile-suggestions', async (req, res, next) => {
         code: aiErr.code || 'AI_UPSTREAM_ERROR',
       });
     }
+=======
+    const suggestions = await generateProfileSuggestions(currentUser);
+    return res.json({
+      aiAvailable: true,
+      provider: 'gemini-helium',
+      suggestions,
+    });
+>>>>>>> fcb60b8 (First commit)
   } catch (err) {
     return next(err);
   }

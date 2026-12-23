@@ -209,16 +209,20 @@ function renderSidePanel() {
       const targetSkill = document.getElementById('roadmapSkillSelect').value;
       const out = document.getElementById('roadmapOutput');
       const btn = document.getElementById('genRoadmapBtn');
+<<<<<<< HEAD
       if (!targetSkill) {
         out.innerHTML = `<div class="notice notice-warning">Please choose a target skill first.</div>`;
         return;
       }
+=======
+>>>>>>> fcb60b8 (First commit)
       btn.disabled = true;
       btn.textContent = 'Generating...';
       out.innerHTML = `<div class="skeleton" style="height:60px;width:100%"></div>`;
 
       try {
         const roadmap = await requestLearningRoadmap(currentUser, targetSkill);
+<<<<<<< HEAD
         const weeks = Array.isArray(roadmap.weeks) ? roadmap.weeks : [];
         out.innerHTML = `
           <div style="margin-top:8px;display:flex;flex-direction:column;gap:8px">
@@ -230,15 +234,35 @@ function renderSidePanel() {
                   (w) => `<div class="roadmap-week">
                     <strong>${escapeHtml(w.week || 'Week')}: ${escapeHtml(w.topic || '')}</strong>
                     <p>${escapeHtml(w.sessionGoal || '')}${w.practiceTask ? ` — Practice: ${escapeHtml(w.practiceTask)}` : ''}</p>
+=======
+        out.innerHTML = `
+          <div style="margin-top:8px;display:flex;flex-direction:column;gap:8px">
+            <strong>${escapeHtml(roadmap.title)}</strong>
+            <p class="text-secondary" style="font-size:0.85rem">${escapeHtml(roadmap.summary)}</p>
+            <div>
+              ${roadmap.weeks
+                .map(
+                  (w) => `<div class="roadmap-week">
+                    <strong>${escapeHtml(w.week)}: ${escapeHtml(w.topic)}</strong>
+                    <p>${escapeHtml(w.sessionGoal)} — Practice: ${escapeHtml(w.practiceTask)}</p>
+>>>>>>> fcb60b8 (First commit)
                   </div>`
                 )
                 .join('')}
             </div>
+<<<<<<< HEAD
             ${roadmap.capstoneProject ? `<p style="font-size:0.85rem"><strong>Capstone:</strong> <span class="text-secondary">${escapeHtml(roadmap.capstoneProject)}</span></p>` : ''}
           </div>
         `;
       } catch (err) {
         out.innerHTML = `<div class="notice notice-warning">${escapeHtml(err.message || 'Could not generate a learning roadmap right now.')}</div>`;
+=======
+            <p style="font-size:0.85rem"><strong>Capstone:</strong> <span class="text-secondary">${escapeHtml(roadmap.capstoneProject)}</span></p>
+          </div>
+        `;
+      } catch (err) {
+        out.innerHTML = `<div class="notice notice-warning">${escapeHtml(err.message)}</div>`;
+>>>>>>> fcb60b8 (First commit)
       } finally {
         btn.disabled = false;
         btn.textContent = 'Generate 4-Week Roadmap';
@@ -323,13 +347,17 @@ async function runProfileSuggestions() {
 
   try {
     const s = await requestProfileSuggestions(currentUser);
+<<<<<<< HEAD
     const improvements = Array.isArray(s.improvements) ? s.improvements : [];
     const teachNext = Array.isArray(s.suggestedTeachSkills) ? s.suggestedTeachSkills : [];
     const learnNext = Array.isArray(s.suggestedLearnSkills) ? s.suggestedLearnSkills : [];
+=======
+>>>>>>> fcb60b8 (First commit)
     out.innerHTML = `
       <div style="display:flex;flex-direction:column;gap:10px;font-size:0.875rem">
         <div>
           <strong>Suggested Bio Draft</strong>
+<<<<<<< HEAD
           <p class="text-secondary" style="margin-top:4px">${escapeHtml(s.bioDraft || '')}</p>
         </div>
         ${
@@ -348,6 +376,22 @@ async function runProfileSuggestions() {
     `;
   } catch (err) {
     out.innerHTML = `<div class="notice notice-warning">${escapeHtml(err.message || 'Could not generate profile suggestions right now.')}</div>`;
+=======
+          <p class="text-secondary" style="margin-top:4px">${escapeHtml(s.bioDraft)}</p>
+        </div>
+        <div>
+          <strong>Improvements</strong>
+          <ul style="margin:4px 0 0;padding-left:18px;color:var(--text-secondary)">
+            ${s.improvements.map((i) => `<li>${escapeHtml(i)}</li>`).join('')}
+          </ul>
+        </div>
+        <p class="text-secondary"><strong style="color:var(--text)">Adjacent to teach:</strong> ${escapeHtml(s.suggestedTeachSkills.join(', '))}</p>
+        <p class="text-secondary"><strong style="color:var(--text)">Next to learn:</strong> ${escapeHtml(s.suggestedLearnSkills.join(', '))}</p>
+      </div>
+    `;
+  } catch (err) {
+    out.innerHTML = `<div class="notice notice-warning">${escapeHtml(err.message)}</div>`;
+>>>>>>> fcb60b8 (First commit)
   }
 }
 
