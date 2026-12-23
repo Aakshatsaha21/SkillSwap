@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — SkillSwap</title>
+  <meta name="description" content="Sign in to SkillSwap to view your skill matches, messages, and scheduled video sessions." />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/auth.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <aside class="auth-visual">
+      <a class="brand-mark" href="./index.html">
+        <svg class="brand-logo-svg" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="url(#ssGradLogin)" />
+          <path d="M9 12.5H21M21 12.5L17.5 9M21 12.5L17.5 16" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M23 19.5H11M11 19.5L14.5 16M11 19.5L14.5 23" stroke="#E0E7FF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+          <defs>
+            <linearGradient id="ssGradLogin" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#7C5CFC" />
+              <stop offset="1" stop-color="#3B82F6" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <span>SkillSwap</span>
+      </a>
+
+      <div class="auth-visual-photo">
+        <img src="./assets/images/hero-skill-exchange.jpg" alt="Learners collaborating over design and code" referrerpolicy="no-referrer" />
+      </div>
+
+      <div class="auth-visual-copy">
+        <h2>Pick up where you left off</h2>
+        <p>Check new mutual matches, respond to session invitations, and join live Jitsi Meet exchanges in one workspace.</p>
+      </div>
+    </aside>
+
+    <main class="auth-panel">
+      <div class="auth-card">
+        <div class="auth-heading">
+          <h1>Sign in to SkillSwap</h1>
+          <p id="modeNotice">Running in Demo Mode (browser LocalStorage). Enter any account or select a pre-loaded profile below.</p>
+        </div>
+
+        <form id="loginForm" class="auth-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="loginEmail">Email Address</label>
+            <input class="form-input" id="loginEmail" type="email" placeholder="arnav@skillswap.demo" autocomplete="email" required />
+          </div>
+          <div class="form-group">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <label class="form-label" for="loginPassword">Password</label>
+              <button type="button" class="btn-ghost" id="forgotBtn" style="font-size:0.78rem;border:0;cursor:pointer;padding:2px 4px">Forgot password?</button>
+            </div>
+            <input class="form-input" id="loginPassword" type="password" placeholder="At least 6 characters" autocomplete="current-password" required />
+          </div>
+          <div id="loginError" class="form-error" role="alert" style="display:none"></div>
+          <button type="submit" class="btn btn-primary btn-block btn-lg" id="loginSubmitBtn">Log In</button>
+        </form>
+
+        <div class="demo-accounts">
+          <div class="demo-accounts-title">Quick Sign-In · Demo Mode Accounts</div>
+          <div class="demo-account-grid">
+            <button type="button" class="demo-account-btn" data-demo-id="arnav">
+              <div class="avatar avatar-sm"><img src="./assets/images/avatar-arnav.jpg" alt="Arnav" referrerpolicy="no-referrer" /></div>
+              <div><strong>Arnav Mehta</strong><span>React · JavaScript</span></div>
+            </button>
+            <button type="button" class="demo-account-btn" data-demo-id="rahul">
+              <div class="avatar avatar-sm"><img src="./assets/images/avatar-rahul.jpg" alt="Rahul" referrerpolicy="no-referrer" /></div>
+              <div><strong>Rahul Nair</strong><span>UI/UX · Figma</span></div>
+            </button>
+            <button type="button" class="demo-account-btn" data-demo-id="aditi">
+              <div class="avatar avatar-sm"><img src="./assets/images/avatar-aditi.jpg" alt="Aditi" referrerpolicy="no-referrer" /></div>
+              <div><strong>Aditi Sharma</strong><span>Python · ML</span></div>
+            </button>
+            <button type="button" class="demo-account-btn" data-demo-id="priya">
+              <div class="avatar avatar-sm"><img src="./assets/images/avatar-priya.jpg" alt="Priya" referrerpolicy="no-referrer" /></div>
+              <div><strong>Priya Kapoor</strong><span>Graphic Design</span></div>
+            </button>
+          </div>
+        </div>
+
+        <p class="auth-footer">
+          New to SkillSwap? <a href="./register.html">Create an account</a>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Forgot Password Modal -->
+  <div class="modal-backdrop" id="forgotModal" role="dialog" aria-modal="true" aria-labelledby="forgotTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="forgotTitle">Reset Password</h2>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close modal">✕</button>
+      </div>
+      <p class="text-secondary" style="font-size:0.9rem">
+        In production mode with Supabase Authentication, a password reset link is emailed directly. In Demo Mode, you can enter any demo profile immediately without resetting a password.
+      </p>
+      <div class="form-group">
+        <label class="form-label" for="resetEmailInput">Account Email</label>
+        <input class="form-input" id="resetEmailInput" type="email" placeholder="you@example.com" />
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal>Cancel</button>
+        <button type="button" class="btn btn-primary" id="sendResetBtn">Send Reset Instructions</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { fetchServerStatus, getCurrentUser, loginDemo, quickDemoLogin } from './js/auth.js';
+    import { closeModal, openModal, showToast, wireModalDismiss } from './js/main.js';
+
+    if (getCurrentUser()) {
+      window.location.replace('./dashboard.html');
+    }
+
+    wireModalDismiss('forgotModal');
+
+    fetchServerStatus().then((status) => {
+      if (status?.mode === 'production') {
+        document.getElementById('modeNotice').textContent = 'Sign in with your SkillSwap account credentials.';
+      }
+    });
+
+    const errorEl = document.getElementById('loginError');
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorEl.style.display = 'none';
+      const email = document.getElementById('loginEmail').value;
+      const password = document.getElementById('loginPassword').value;
+      const btn = document.getElementById('loginSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Signing in...';
+      try {
+        await loginDemo(email, password);
+        window.location.href = './dashboard.html';
+      } catch (err) {
+        errorEl.textContent = err.message;
+        errorEl.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = 'Log In';
+      }
+    });
+
+    document.querySelectorAll('[data-demo-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        try {
+          quickDemoLogin(btn.getAttribute('data-demo-id'));
+          window.location.href = './dashboard.html';
+        } catch (err) {
+          showToast(err.message, 'error');
+        }
+      });
+    });
+
+    document.getElementById('forgotBtn').addEventListener('click', () => openModal('forgotModal'));
+    document.getElementById('sendResetBtn').addEventListener('click', () => {
+      const email = document.getElementById('resetEmailInput').value.trim();
+      if (!email) {
+        showToast('Enter your email address first.', 'error');
+        return;
+      }
+      closeModal('forgotModal');
+      showToast('Password reset requires Supabase email auth; use Quick Sign-In in Demo Mode.', 'info');
+    });
+  </script>
+</body>
+</html>

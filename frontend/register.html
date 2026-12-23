@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — SkillSwap</title>
+  <meta name="description" content="Register for SkillSwap, set your teaching and learning skills, and get matched with compatible partners." />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/auth.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <aside class="auth-visual">
+      <a class="brand-mark" href="./index.html">
+        <svg class="brand-logo-svg" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="url(#ssGradReg)" />
+          <path d="M9 12.5H21M21 12.5L17.5 9M21 12.5L17.5 16" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M23 19.5H11M11 19.5L14.5 16M11 19.5L14.5 23" stroke="#E0E7FF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+          <defs>
+            <linearGradient id="ssGradReg" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#7C5CFC" />
+              <stop offset="1" stop-color="#3B82F6" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <span>SkillSwap</span>
+      </a>
+
+      <div class="auth-visual-photo">
+        <img src="./assets/images/feature-ai-matching.jpg" alt="Design sketchbook and laptop" referrerpolicy="no-referrer" />
+      </div>
+
+      <div class="auth-visual-copy">
+        <h2>Learn faster by trading what you know</h2>
+        <p>Complete two quick steps to unlock deterministic compatibility scores across our community of learners and mentors.</p>
+      </div>
+    </aside>
+
+    <main class="auth-panel">
+      <div class="auth-card auth-card-wide">
+        <div class="onboarding-progress">
+          <span id="stepLabel">Step 1 of 2 · Account</span>
+          <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:50%"></div></div>
+        </div>
+
+        <!-- Step 1: Account Registration -->
+        <section id="stepAccount">
+          <div class="auth-heading" style="margin-bottom:20px">
+            <h1>Create your SkillSwap account</h1>
+            <p>Account creation runs in Demo Mode (local browser storage with hashed credentials).</p>
+          </div>
+
+          <form id="registerForm" class="auth-form" novalidate>
+            <div class="avatar-preview-row">
+              <div class="avatar avatar-lg" id="avatarPreview">SS</div>
+              <div class="form-group" style="flex:1">
+                <label class="form-label" for="regAvatar">Profile Picture (optional)</label>
+                <input class="form-input" id="regAvatar" type="file" accept="image/png,image/jpeg,image/webp" style="padding:8px" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="regName">Full Name</label>
+              <input class="form-input" id="regName" type="text" placeholder="Your full name" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="regEmail">Email Address</label>
+              <input class="form-input" id="regEmail" type="email" placeholder="you@example.com" required />
+            </div>
+
+            <div class="auth-row">
+              <div class="form-group">
+                <label class="form-label" for="regPassword">Password</label>
+                <input class="form-input" id="regPassword" type="password" placeholder="Min. 6 characters" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="regConfirm">Confirm Password</label>
+                <input class="form-input" id="regConfirm" type="password" placeholder="Repeat password" required />
+              </div>
+            </div>
+
+            <div id="registerError" class="form-error" role="alert" style="display:none"></div>
+            <button type="submit" class="btn btn-primary btn-block btn-lg">Continue to Onboarding</button>
+          </form>
+
+          <p class="auth-footer" style="margin-top:18px">
+            Already have an account? <a href="./login.html">Log in</a>
+          </p>
+        </section>
+
+        <!-- Step 2: Skill Onboarding -->
+        <section id="stepOnboarding" style="display:none">
+          <div class="auth-heading" style="margin-bottom:20px">
+            <h1>Personalize your skill profile</h1>
+            <p>Pick at least one skill you can teach and one you want to learn so we can rank your best mutual matches.</p>
+          </div>
+
+          <form id="onboardingForm" class="auth-form">
+            <div class="form-group">
+              <label class="form-label">Skills I Can Teach (select one or more)</label>
+              <div class="skill-picker" id="onboardTeachPicker"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Skills I Want to Learn (select one or more)</label>
+              <div class="skill-picker" id="onboardLearnPicker"></div>
+            </div>
+
+            <div class="auth-row">
+              <div class="form-group">
+                <label class="form-label" for="onboardLevel">Experience Level</label>
+                <select class="form-select" id="onboardLevel"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="onboardAvailability">Availability</label>
+                <select class="form-select" id="onboardAvailability"></select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="onboardPreference">Preferred Learning Method</label>
+              <select class="form-select" id="onboardPreference"></select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="onboardBio">Short Bio</label>
+              <textarea class="form-textarea" id="onboardBio" placeholder="Tell potential partners about your background and what you enjoy building."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="onboardGoals">Learning Goals</label>
+              <textarea class="form-textarea" id="onboardGoals" style="min-height:74px" placeholder="What would you like to accomplish in your first few exchanges?"></textarea>
+            </div>
+
+            <div id="onboardingError" class="form-error" role="alert" style="display:none"></div>
+            <button type="submit" class="btn btn-primary btn-block btn-lg">Finish & Open Dashboard</button>
+          </form>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script type="module">
+    import { completeOnboarding, registerDemo } from './js/auth.js';
+    import {
+      AVAILABILITY_OPTIONS,
+      EXPERIENCE_LEVELS,
+      LEARNING_PREFERENCES,
+      SKILL_CATALOG,
+      escapeHtml,
+      getInitials,
+    } from './js/main.js';
+
+    let createdUser = null;
+    let avatarDataUrl = '';
+    const teachSet = new Set();
+    const learnSet = new Set();
+
+    document.getElementById('regName').addEventListener('input', (e) => {
+      if (!avatarDataUrl) {
+        document.getElementById('avatarPreview').textContent = getInitials(e.target.value || 'SS');
+      }
+    });
+
+    document.getElementById('regAvatar').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (file.size > 500 * 1024) {
+        document.getElementById('registerError').textContent = 'Profile picture must be smaller than 500 KB.';
+        document.getElementById('registerError').style.display = 'block';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        avatarDataUrl = String(reader.result || '');
+        document.getElementById('avatarPreview').innerHTML = `<img src="${escapeHtml(avatarDataUrl)}" alt="Preview" />`;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function fillSelect(id, options) {
+      document.getElementById(id).innerHTML = options.map((o) => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('');
+    }
+    fillSelect('onboardLevel', EXPERIENCE_LEVELS);
+    fillSelect('onboardAvailability', AVAILABILITY_OPTIONS);
+    fillSelect('onboardPreference', LEARNING_PREFERENCES);
+
+    function mountPicker(id, targetSet, selectedClass) {
+      const host = document.getElementById(id);
+      host.innerHTML = SKILL_CATALOG.map(
+        (s) => `<button type="button" class="skill-option" data-skill="${escapeHtml(s)}">${escapeHtml(s)}</button>`
+      ).join('');
+      host.querySelectorAll('button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const skill = btn.getAttribute('data-skill');
+          if (targetSet.has(skill)) targetSet.delete(skill);
+          else targetSet.add(skill);
+          btn.classList.toggle(selectedClass);
+        });
+      });
+    }
+    mountPicker('onboardTeachPicker', teachSet, 'selected');
+    mountPicker('onboardLearnPicker', learnSet, 'selected-learn');
+
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('registerError');
+      errEl.style.display = 'none';
+      const name = document.getElementById('regName').value;
+      const email = document.getElementById('regEmail').value;
+      const password = document.getElementById('regPassword').value;
+      const confirm = document.getElementById('regConfirm').value;
+
+      if (password !== confirm) {
+        errEl.textContent = 'Passwords do not match.';
+        errEl.style.display = 'block';
+        return;
+      }
+
+      try {
+        createdUser = await registerDemo({ name, email, password, avatar: avatarDataUrl });
+        document.getElementById('stepAccount').style.display = 'none';
+        document.getElementById('stepOnboarding').style.display = 'block';
+        document.getElementById('stepLabel').textContent = 'Step 2 of 2 · Skills & Goals';
+        document.getElementById('progressFill').style.width = '100%';
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.style.display = 'block';
+      }
+    });
+
+    document.getElementById('onboardingForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('onboardingError');
+      errEl.style.display = 'none';
+
+      if (teachSet.size === 0 || learnSet.size === 0) {
+        errEl.textContent = 'Select at least one skill you can teach and one skill you want to learn.';
+        errEl.style.display = 'block';
+        return;
+      }
+
+      completeOnboarding(createdUser.id, {
+        teach: Array.from(teachSet),
+        learn: Array.from(learnSet),
+        experienceLevel: document.getElementById('onboardLevel').value,
+        availability: document.getElementById('onboardAvailability').value,
+        learningPreference: document.getElementById('onboardPreference').value,
+        bio: document.getElementById('onboardBio').value.trim(),
+        learningGoals: document.getElementById('onboardGoals').value.trim(),
+      });
+
+      window.location.href = './dashboard.html';
+    });
+  </script>
+</body>
+</html>

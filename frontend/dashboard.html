@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — SkillSwap</title>
+  <meta name="description" content="Your personalized SkillSwap dashboard with recommended matches, upcoming video meetings, and learning progress." />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/dashboard.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+
+    <div class="app-main">
+      <header class="app-header">
+        <div class="app-header-left">
+          <button type="button" class="menu-toggle" id="appMenuBtn" aria-label="Open navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <span class="app-breadcrumb">Dashboard</span>
+        </div>
+        <div class="app-header-actions">
+          <a class="btn btn-primary btn-sm" href="./discover.html">Discover Partners</a>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <div class="page-intro">
+          <div>
+            <h1 id="welcomeHeading">Welcome back</h1>
+            <p id="welcomeSub">Loading your skill exchange overview…</p>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="./profile.html">Update Skills</a>
+        </div>
+
+        <section class="metrics-grid" id="metricsGrid" aria-label="Overview metrics"></section>
+
+        <div class="dashboard-layout">
+          <section>
+            <div class="section-bar">
+              <h2>Recommended Matches</h2>
+              <a class="text-accent" style="font-size:0.875rem;font-weight:600" href="./discover.html">View all →</a>
+            </div>
+            <div class="match-list" id="recommendedMatchesHost"></div>
+          </section>
+
+          <aside class="side-stack">
+            <section class="side-panel">
+              <div class="section-bar" style="margin-bottom:0">
+                <h3>AI Match Insights</h3>
+                <button type="button" class="btn btn-secondary btn-sm" id="runAiAnalysisBtn">Analyze Matches</button>
+              </div>
+              <div class="ai-panel-body" id="aiInsightsBody">
+                <p>Click <strong>Analyze Matches</strong> to ask Gemini to explain your top deterministic matches and suggest complementary skills to add.</p>
+              </div>
+            </section>
+
+            <section class="side-panel">
+              <div class="section-bar" style="margin-bottom:0">
+                <h3>Upcoming Meetings</h3>
+                <a class="text-accent" style="font-size:0.8125rem;font-weight:600" href="./meetings.html">Manage</a>
+              </div>
+              <div id="upcomingMeetingsHost"></div>
+            </section>
+
+            <section class="side-panel">
+              <h3>Quick Actions</h3>
+              <div class="quick-actions-list">
+                <a class="quick-action-link" href="./discover.html"><span>Discover Partners</span><span>→</span></a>
+                <a class="quick-action-link" href="./profile.html"><span>Update Skills</span><span>→</span></a>
+                <a class="quick-action-link" href="./messages.html"><span>View Messages</span><span>→</span></a>
+                <a class="quick-action-link" href="./meetings.html"><span>Schedule or Join Meeting</span><span>→</span></a>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="./js/dashboard.js"></script>
+</body>
+</html>

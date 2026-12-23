@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Messages — SkillSwap</title>
+  <meta name="description" content="One-to-one messaging with your SkillSwap partners to coordinate sessions and start live video calls." />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/messages.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+
+    <div class="app-main">
+      <header class="app-header">
+        <div class="app-header-left">
+          <button type="button" class="menu-toggle" id="appMenuBtn" aria-label="Open navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <span class="app-breadcrumb">Messages</span>
+        </div>
+        <div class="app-header-actions">
+          <span class="text-muted" style="font-size:0.8125rem">Demo Mode · Local + cross-tab sync</span>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <div class="messages-shell" id="messagesShell">
+          <section class="conversation-pane" aria-label="Conversations">
+            <div class="conversation-search">
+              <input class="form-input" id="conversationSearch" type="search" placeholder="Search partners…" aria-label="Search conversations" />
+            </div>
+            <div class="conversation-list" id="conversationList"></div>
+          </section>
+
+          <section class="chat-pane" aria-label="Active conversation">
+            <div class="chat-header" id="chatHeader"></div>
+            <div class="chat-messages" id="chatMessages"></div>
+            <form class="chat-composer" id="composerForm">
+              <input class="form-input" id="composerInput" type="text" placeholder="Write a message…" maxlength="2000" required />
+              <button type="submit" class="btn btn-primary">Send</button>
+            </form>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="./js/chat.js"></script>
+</body>
+</html>

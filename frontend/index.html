@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillSwap — Learn. Teach. Connect.</title>
+  <meta name="description" content="Exchange your skills, discover compatible learning partners, and grow together with AI-powered matching and live Jitsi video meetings." />
+  <meta property="og:title" content="SkillSwap — Learn. Teach. Connect." />
+  <meta property="og:description" content="AI-powered peer-to-peer skill exchange with deterministic matching, messaging, and live video sessions." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/landing.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand-mark" href="./index.html">
+        <svg class="brand-logo-svg" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="url(#ssGradNav)" />
+          <path d="M9 12.5H21M21 12.5L17.5 9M21 12.5L17.5 16" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M23 19.5H11M11 19.5L14.5 16M11 19.5L14.5 23" stroke="#E0E7FF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+          <defs>
+            <linearGradient id="ssGradNav" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#7C5CFC" />
+              <stop offset="1" stop-color="#3B82F6" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <span>SkillSwap</span>
+      </a>
+
+      <nav class="topbar-nav" id="publicNav" aria-label="Main navigation">
+        <a class="topbar-link" href="./discover.html">Discover</a>
+        <a class="topbar-link" href="#how-it-works">How It Works</a>
+        <a class="topbar-link" href="#ai-matching">AI Matching</a>
+        <a class="topbar-link" href="./login.html">Login</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <a class="btn btn-primary btn-sm" href="./register.html">Get Started</a>
+        <button type="button" class="menu-toggle" id="mobileMenuBtn" aria-label="Toggle navigation" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="hero-kicker">Peer-to-peer knowledge exchange</span>
+          <h1 class="hero-title">LEARN. TEACH. <span class="gradient-text">CONNECT.</span></h1>
+          <p class="hero-subtitle">
+            Exchange your skills, discover new opportunities and grow together with people who share your passion for learning.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="./register.html">Find Your Skill Match</a>
+            <a class="btn btn-secondary btn-lg" href="#how-it-works">How It Works</a>
+          </div>
+          <div class="hero-proof">
+            <div>
+              <div class="hero-stat-value tabular-nums">12</div>
+              <div class="hero-stat-label">Demo skill profiles ready</div>
+            </div>
+            <div>
+              <div class="hero-stat-value tabular-nums">0–100</div>
+              <div class="hero-stat-label">Deterministic match scoring</div>
+            </div>
+            <div>
+              <div class="hero-stat-value">Jitsi Meet</div>
+              <div class="hero-stat-label">Live in-browser video rooms</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <img
+            src="./assets/images/hero-skill-exchange.jpg"
+            alt="Two professionals exchanging frontend code and UI/UX wireframes side by side at a studio desk"
+            referrerpolicy="no-referrer"
+          />
+          <div class="hero-media-scrim">
+            <div class="hero-media-caption">
+              <strong>Real sessions, zero tuition fees</strong>
+              <span>Trade 45 minutes of what you know for what you want to build next.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Match Preview Card -->
+    <section class="landing-section landing-section-alt" id="ai-matching">
+      <div class="container">
+        <div class="section-header">
+          <h2>Transparent mutual matching</h2>
+          <p>
+            Every pair is scored reproducibly across mutual skill exchange, related skill clusters, experience level, availability, and learning format — then explained in plain language by Gemini.
+          </p>
+        </div>
+
+        <div class="match-showcase">
+          <div class="match-person">
+            <div class="match-person-head">
+              <div class="avatar avatar-lg">
+                <img src="./assets/images/avatar-arnav.jpg" alt="Arnav Mehta" referrerpolicy="no-referrer" />
+              </div>
+              <div>
+                <h3>Arnav Mehta</h3>
+                <div class="meta-line">
+                  <span>Advanced</span>
+                  <span class="meta-sep">·</span>
+                  <span>Weekday Evenings</span>
+                </div>
+              </div>
+            </div>
+            <div class="match-lists">
+              <div>
+                <div class="match-list-title">Arnav teaches</div>
+                <div class="match-list-items">React<br />JavaScript</div>
+              </div>
+              <div>
+                <div class="match-list-title">Arnav wants to learn</div>
+                <div class="match-list-items">UI/UX Design<br />Figma</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="match-bridge" aria-label="100 percent compatible mutual match">
+            <div class="match-score-ring">
+              <div class="match-score-inner">
+                <strong>100%</strong>
+                <span>Compatible</span>
+              </div>
+            </div>
+            <div class="match-bridge-label">Arnav ↔ Rahul<br />Direct mutual match</div>
+          </div>
+
+          <div class="match-person">
+            <div class="match-person-head">
+              <div class="avatar avatar-lg">
+                <img src="./assets/images/avatar-rahul.jpg" alt="Rahul Nair" referrerpolicy="no-referrer" />
+              </div>
+              <div>
+                <h3>Rahul Nair</h3>
+                <div class="meta-line">
+                  <span>Advanced</span>
+                  <span class="meta-sep">·</span>
+                  <span>Weekday Evenings</span>
+                </div>
+              </div>
+            </div>
+            <div class="match-lists">
+              <div>
+                <div class="match-list-title">Rahul teaches</div>
+                <div class="match-list-items">UI/UX Design<br />Figma</div>
+              </div>
+              <div>
+                <div class="match-list-title">Rahul wants to learn</div>
+                <div class="match-list-items">React<br />JavaScript</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How SkillSwap Works -->
+    <section class="landing-section" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <h2>How SkillSwap works</h2>
+          <p>Go from creating your skill profile to finishing a live 1-on-1 video exchange in four straightforward steps.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-item">
+            <span class="step-num">01.</span>
+            <h3>List what you know & want</h3>
+            <p>Select skills you can teach, topics you want to learn, your experience level, and when you are free to meet.</p>
+          </article>
+          <article class="step-item">
+            <span class="step-num">02.</span>
+            <h3>Review ranked matches</h3>
+            <p>Browse deterministic compatibility scores highlighting exact mutual exchanges and adjacent skill clusters.</p>
+          </article>
+          <article class="step-item">
+            <span class="step-num">03.</span>
+            <h3>Message & schedule</h3>
+            <p>Send a connection request, agree on a 45-minute agenda inside Messages, and generate a unique video meeting room.</p>
+          </article>
+          <article class="step-item">
+            <span class="step-num">04.</span>
+            <h3>Meet live & trade feedback</h3>
+            <p>Join directly through Jitsi Meet with audio, video, and screen sharing, then leave a review after the session.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose SkillSwap & AI Bento -->
+    <section class="landing-section landing-section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>Built for structured peer learning</h2>
+          <p>Everything stays focused on practical skill exchange — without endless passive video libraries or paywalls.</p>
+        </div>
+        <div class="bento-grid">
+          <article class="bento-card bento-card-wide">
+            <div>
+              <h3>Deterministic scoring + Gemini insights</h3>
+              <p style="margin-top:10px">
+                Scores are always calculated from real profile overlap (up to 68 pts mutual & related skill exchange, 12 pts experience, 10 pts availability, 10 pts learning style). Gemini explains why you fit, suggests a session agenda, and drafts 4-week roadmaps.
+              </p>
+              <a class="btn btn-secondary btn-sm" style="margin-top:18px;align-self:flex-start" href="./login.html">Explore in Demo Mode</a>
+            </div>
+            <div class="bento-media">
+              <img src="./assets/images/feature-ai-matching.jpg" alt="Minimalist workspace with laptop and grid sketchbook" referrerpolicy="no-referrer" />
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <h3>Real video rooms</h3>
+            <p>
+              Every scheduled session generates a unique room powered by the official Jitsi Meet External API — complete with mic, camera, screen sharing, and participant controls.
+            </p>
+          </article>
+
+          <article class="bento-card">
+            <h3>Learn and teach together</h3>
+            <p>
+              Teaching reinforces your fundamentals while learning directly from a practitioner shortens the time it takes to ship real projects.
+            </p>
+          </article>
+
+          <article class="bento-card">
+            <h3>Safe by architecture</h3>
+            <p>
+              Gemini requests run strictly on the Node.js backend, production data is protected by Supabase Row Level Security, and Demo Mode works locally with zero keys required.
+            </p>
+          </article>
+
+          <article class="bento-card">
+            <h3>Personalized 4-week roadmaps</h3>
+            <p>
+              Generate concise week-by-week exchange plans designed specifically for 45-minute live sessions and practical capstone projects.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Skills -->
+    <section class="landing-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Featured skills</h2>
+          <p>Select any discipline to browse active demo partners teaching or learning it right now.</p>
+        </div>
+        <div class="skills-columns">
+          <div class="skill-group">
+            <h3>Engineering</h3>
+            <ul>
+              <li><a href="./discover.html?skill=React">React & Frontend</a></li>
+              <li><a href="./discover.html?skill=JavaScript">JavaScript</a></li>
+              <li><a href="./discover.html?skill=Java">Java & Backend</a></li>
+              <li><a href="./discover.html?skill=Android">Android Development</a></li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Design & Media</h3>
+            <ul>
+              <li><a href="./discover.html?skill=UI%2FUX">UI/UX Design</a></li>
+              <li><a href="./discover.html?skill=Figma">Figma Prototyping</a></li>
+              <li><a href="./discover.html?skill=Graphic%20Design">Graphic Design & Canva</a></li>
+              <li><a href="./discover.html?skill=Video%20Editing">Video Editing & Motion</a></li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Data & AI</h3>
+            <ul>
+              <li><a href="./discover.html?skill=Python">Python</a></li>
+              <li><a href="./discover.html?skill=Machine%20Learning">Machine Learning</a></li>
+              <li><a href="./discover.html?skill=Data%20Analytics">Data Analytics</a></li>
+              <li><a href="./discover.html?skill=SQL">SQL Databases</a></li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Growth & Craft</h3>
+            <ul>
+              <li><a href="./discover.html?skill=Digital%20Marketing">Digital Marketing</a></li>
+              <li><a href="./discover.html?skill=SEO">Technical SEO</a></li>
+              <li><a href="./discover.html?skill=Content%20Writing">Content Writing</a></li>
+              <li><a href="./discover.html?skill=Photography">Photography & Editing</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="landing-section landing-section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>How learners use SkillSwap</h2>
+          <p>Sample exchange stories modeled on our core demo profiles.</p>
+        </div>
+        <div class="testimonials-grid">
+          <article class="testimonial-card">
+            <blockquote>
+              “In two evening sessions I traded React component patterns for Figma auto-layout. My next side project went from wireframe to shipped UI in half the time.”
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="avatar avatar-sm">
+                <img src="./assets/images/avatar-arnav.jpg" alt="Arnav Mehta" referrerpolicy="no-referrer" />
+              </div>
+              <div>
+                <strong>Arnav Mehta</strong>
+                <span>Frontend Engineer · React ↔ Figma</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <blockquote>
+              “The compatibility breakdown showed why Arnav and I clicked immediately — same evening availability and exact opposite skills we needed to learn.”
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="avatar avatar-sm">
+                <img src="./assets/images/avatar-rahul.jpg" alt="Rahul Nair" referrerpolicy="no-referrer" />
+              </div>
+              <div>
+                <strong>Rahul Nair</strong>
+                <span>Product Designer · UI/UX ↔ React</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <blockquote>
+              “I traded Python model walkthroughs for UI critique. Having chat, scheduling, and the Jitsi video link in one place kept us actually meeting.”
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="avatar avatar-sm">
+                <img src="./assets/images/avatar-aditi.jpg" alt="Aditi Sharma" referrerpolicy="no-referrer" />
+              </div>
+              <div>
+                <strong>Aditi Sharma</strong>
+                <span>ML Engineer · Python ↔ UI/UX</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Call to Action -->
+    <section class="landing-section">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2>Ready to swap your first skill?</h2>
+            <p>Create an account in under a minute or launch directly into one of 12 pre-loaded demo profiles.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px">
+            <a class="btn btn-primary btn-lg" href="./register.html">Create Free Account</a>
+            <a class="btn btn-secondary btn-lg" href="./login.html">Try Demo Accounts</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-mark" href="./index.html" style="margin-bottom:12px">
+            <svg class="brand-logo-svg" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect width="32" height="32" rx="8" fill="url(#ssGradFoot)" />
+              <path d="M9 12.5H21M21 12.5L17.5 9M21 12.5L17.5 16" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M23 19.5H11M11 19.5L14.5 16M11 19.5L14.5 23" stroke="#E0E7FF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+              <defs>
+                <linearGradient id="ssGradFoot" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#7C5CFC" />
+                  <stop offset="1" stop-color="#3B82F6" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <span>SkillSwap</span>
+          </a>
+          <p class="text-secondary" style="font-size:0.875rem;max-width:34ch">
+            Learn. Teach. Connect. Peer-to-peer skill exchange with deterministic AI matching and live Jitsi video meetings.
+          </p>
+        </div>
+        <div>
+          <div class="footer-heading">Platform</div>
+          <ul class="footer-links">
+            <li><a href="./discover.html">Discover Partners</a></li>
+            <li><a href="./dashboard.html">Dashboard</a></li>
+            <li><a href="./meetings.html">Meetings</a></li>
+            <li><a href="./messages.html">Messages</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Account</div>
+          <ul class="footer-links">
+            <li><a href="./login.html">Login</a></li>
+            <li><a href="./register.html">Register</a></li>
+            <li><a href="./profile.html">My Profile</a></li>
+            <li><a href="./settings.html">Settings</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Privacy & Video</div>
+          <ul class="footer-links">
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#ai-matching">Matching Engine</a></li>
+            <li><a href="./settings.html">Data & Demo Mode</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 SkillSwap</span>
+        <span>Built with HTML5, CSS3, Vanilla JavaScript, Node.js, Gemini API, Supabase & Jitsi Meet.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initPublicTopbar } from './js/main.js';
+    initPublicTopbar();
+  </script>
+</body>
+</html>

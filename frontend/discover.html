@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Discover Partners — SkillSwap</title>
+  <meta name="description" content="Search and filter SkillSwap peers by teaching skills, learning interests, experience level, and compatibility score." />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/dashboard.css" />
+  <link rel="stylesheet" href="./css/discover.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+
+    <div class="app-main">
+      <header class="app-header">
+        <div class="app-header-left">
+          <button type="button" class="menu-toggle" id="appMenuBtn" aria-label="Open navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <span class="app-breadcrumb">Discover</span>
+        </div>
+        <div class="app-header-actions">
+          <a class="btn btn-secondary btn-sm" href="./meetings.html">My Meetings</a>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <div class="page-intro">
+          <div>
+            <h1>Discover skill partners</h1>
+            <p>Browse peers ranked by deterministic compatibility. Search by name or skill, then filter to narrow your next exchange.</p>
+          </div>
+        </div>
+
+        <section class="filter-bar" aria-label="Partner filters">
+          <div class="form-group">
+            <label class="form-label" for="discoverSearch">Search name or skill</label>
+            <input class="form-input" id="discoverSearch" type="search" placeholder="e.g. Figma, Python, Rahul…" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="filterTeach">They teach</label>
+            <select class="form-select" id="filterTeach"></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="filterLearn">They want to learn</label>
+            <select class="form-select" id="filterLearn"></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="filterLevel">Experience level</label>
+            <select class="form-select" id="filterLevel">
+              <option value="">All Levels</option>
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+              <option value="Mentor">Mentor</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="filterSort">Sort by</label>
+            <select class="form-select" id="filterSort">
+              <option value="compatibility">Compatibility</option>
+              <option value="mutual">Mutual matches first</option>
+              <option value="sessions">Completed sessions</option>
+              <option value="name">Name (A–Z)</option>
+            </select>
+          </div>
+        </section>
+
+        <div class="discover-meta">
+          <span id="discoverCount">Loading partners…</span>
+          <span class="text-muted">Scores computed across mutual skills, clusters, level, availability, and format</span>
+        </div>
+
+        <section class="discover-grid" id="discoverResults" aria-label="Partner results"></section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="./js/discover.js"></script>
+</body>
+</html>

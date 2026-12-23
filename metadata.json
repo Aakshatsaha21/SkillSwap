@@ -1,0 +1,6 @@
+{
+  "name": "SkillSwap",
+  "description": "AI-powered peer-to-peer skill exchange platform. Learn, teach, and connect with compatible partners through deterministic matching, Gemini insights, real-time messaging, and Jitsi video meetings.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

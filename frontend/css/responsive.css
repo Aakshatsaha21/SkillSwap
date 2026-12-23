@@ -1,0 +1,175 @@
+/* Responsive Layout Rules */
+
+@media (max-width: 1120px) {
+  .filter-bar {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .discover-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dashboard-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .video-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .video-sidebar {
+    border-left: 0;
+    border-top: 1px solid var(--border-subtle);
+  }
+}
+
+@media (max-width: 960px) {
+  .hero-grid,
+  .auth-page,
+  .profile-grid,
+  .bento-card-wide {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-visual {
+    display: none;
+  }
+
+  .match-showcase {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+
+  .match-bridge {
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 12px 0;
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .steps-grid,
+  .skills-columns {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .bento-grid,
+  .testimonials-grid,
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    transform: translateX(-100%);
+    transition: transform 220ms var(--ease);
+    width: 264px;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .topbar-nav {
+    display: none;
+  }
+
+  .topbar-nav.mobile-open {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 24px;
+    gap: 16px;
+    z-index: 39;
+  }
+}
+
+@media (max-width: 720px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .app-header {
+    padding: 0 16px;
+  }
+
+  .app-content {
+    padding: 20px 16px;
+  }
+
+  .metrics-grid,
+  .match-list,
+  .discover-grid,
+  .filter-bar,
+  .steps-grid,
+  .bento-grid,
+  .testimonials-grid,
+  .skills-columns,
+  .footer-grid,
+  .detail-list,
+  .auth-row,
+  .demo-account-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 40px 0 56px;
+  }
+
+  .match-showcase {
+    padding: 22px;
+  }
+
+  .cta-band {
+    padding: 32px 24px;
+  }
+
+  .messages-shell {
+    grid-template-columns: 1fr;
+    height: calc(100vh - var(--header-height) - 40px);
+  }
+
+  .messages-shell.chat-active .conversation-pane {
+    display: none;
+  }
+
+  .messages-shell:not(.chat-active) .chat-pane {
+    display: none;
+  }
+
+  .back-to-threads {
+    display: inline-flex;
+  }
+
+  .msg-row {
+    max-width: 88%;
+  }
+
+  .btn,
+  .form-input,
+  .form-select,
+  .sidebar-link {
+    min-height: 44px;
+  }
+
+  .topbar-actions .btn-ghost {
+    display: none;
+  }
+}

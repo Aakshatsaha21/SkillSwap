@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meetings — SkillSwap</title>
+  <meta name="description" content="Manage upcoming SkillSwap video sessions, invitations, past meetings, and launch Jitsi Meet rooms." />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/meetings.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+
+    <div class="app-main">
+      <header class="app-header">
+        <div class="app-header-left">
+          <button type="button" class="menu-toggle" id="appMenuBtn" aria-label="Open navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <span class="app-breadcrumb">Meetings</span>
+        </div>
+        <div class="app-header-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="openNewMeetingBtn">Schedule Meeting</button>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <div class="page-intro">
+          <div>
+            <h1>Scheduled meetings</h1>
+            <p>Start or join real Jitsi Meet video sessions with your skill exchange partners.</p>
+          </div>
+        </div>
+
+        <div class="notice" style="margin-bottom:22px">
+          <span><strong>Video privacy note:</strong> Rooms currently use the public <span class="mono">meet.jit.si</span> service with unique generated room IDs. For confidential production deployments, configure a self-hosted Jitsi server with JWT authentication.</span>
+        </div>
+
+        <div class="meetings-toolbar">
+          <div class="segmented" role="tablist" aria-label="Filter meetings">
+            <button type="button" class="active" data-tab="upcoming">Upcoming</button>
+            <button type="button" data-tab="invitations">Invitations</button>
+            <button type="button" data-tab="past">Past Meetings</button>
+          </div>
+          <span class="text-muted" id="meetingsSummary" style="font-size:0.875rem"></span>
+        </div>
+
+        <section class="meetings-list" id="meetingsListHost" aria-label="Meeting list"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Schedule Meeting Modal -->
+  <div class="modal-backdrop" id="newMeetingModal" role="dialog" aria-modal="true" aria-labelledby="newMtgTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="newMtgTitle">Schedule Meeting</h2>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close">✕</button>
+      </div>
+      <form id="newMeetingForm" style="display:flex;flex-direction:column;gap:14px">
+        <div class="form-group">
+          <label class="form-label" for="mtgPartnerSelect">Partner</label>
+          <select class="form-select" id="mtgPartnerSelect" required></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="mtgTitle">Session Topic</label>
+          <input class="form-input" id="mtgTitle" type="text" placeholder="e.g. React Hooks ↔ Figma Components" required />
+        </div>
+        <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:12px">
+          <div class="form-group">
+            <label class="form-label" for="mtgDateTime">Date & Time</label>
+            <input class="form-input" id="mtgDateTime" type="datetime-local" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="mtgDuration">Duration</label>
+            <select class="form-select" id="mtgDuration">
+              <option value="30">30 min</option>
+              <option value="45" selected>45 min</option>
+              <option value="60">60 min</option>
+              <option value="90">90 min</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="mtgNotes">Notes / Agenda</label>
+          <textarea class="form-textarea" id="mtgNotes" placeholder="List what each person will demo or teach."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal>Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Room & Invite</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import { logout, requireAuth } from './js/auth.js';
+    import {
+      closeModal,
+      escapeHtml,
+      formatMeetingDate,
+      mountSidebar,
+      openModal,
+      renderAvatarHtml,
+      showToast,
+      wireModalDismiss,
+    } from './js/main.js';
+    import { getUnreadCount, getUserById, getUsers } from './js/storage.js';
+    import { acceptMeeting, declineMeeting, listMeetingsForUser, scheduleMeeting } from './js/meeting-service.js';
+
+    const currentUser = requireAuth();
+    if (!currentUser) throw new Error('Redirecting');
+
+    mountSidebar('meetings', currentUser, getUnreadCount(currentUser.id));
+    document.getElementById('sidebarLogoutBtn')?.addEventListener('click', logout);
+    wireModalDismiss('newMeetingModal');
+
+    let activeTab = 'upcoming';
+
+    const partnerSelect = document.getElementById('mtgPartnerSelect');
+    const peers = getUsers().filter((u) => u.id !== currentUser.id);
+    partnerSelect.innerHTML = peers
+      .map((u) => `<option value="${escapeHtml(u.id)}">${escapeHtml(u.name)} — ${escapeHtml(u.teach.join(', '))}</option>`)
+      .join('');
+
+    function openCreateModal() {
+      const def = new Date(Date.now() + 86400000);
+      def.setMinutes(0, 0, 0);
+      document.getElementById('mtgDateTime').value = def.toISOString().slice(0, 16);
+      openModal('newMeetingModal');
+    }
+
+    document.getElementById('openNewMeetingBtn').addEventListener('click', openCreateModal);
+
+    document.querySelectorAll('[data-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.getAttribute('data-tab');
+        document.querySelectorAll('[data-tab]').forEach((b) => b.classList.toggle('active', b === btn));
+        renderMeetings();
+      });
+    });
+
+    function renderMeetings() {
+      const all = listMeetingsForUser(currentUser.id);
+      const list = all.filter((m) => {
+        if (activeTab === 'invitations') return m.status === 'pending' && m.participantId === currentUser.id;
+        if (activeTab === 'past') return m.status === 'completed' || m.status === 'cancelled';
+        return m.status === 'scheduled' || (m.status === 'pending' && m.hostId === currentUser.id);
+      });
+
+      document.getElementById('meetingsSummary').textContent = `${list.length} session${list.length === 1 ? '' : 's'}`;
+      const host = document.getElementById('meetingsListHost');
+
+      if (list.length === 0) {
+        host.innerHTML = `<div class="empty-state">
+          <h3>No ${activeTab === 'past' ? 'past sessions' : activeTab === 'invitations' ? 'pending invitations' : 'upcoming meetings'}</h3>
+          <p>Schedule a live video session with any SkillSwap partner to get a unique Jitsi Meet room.</p>
+          <button type="button" class="btn btn-primary btn-sm" id="emptyScheduleBtn">Schedule Meeting</button>
+        </div>`;
+        document.getElementById('emptyScheduleBtn')?.addEventListener('click', openCreateModal);
+        return;
+      }
+
+      host.innerHTML = list
+        .map((m) => {
+          const otherId = m.hostId === currentUser.id ? m.participantId : m.hostId;
+          const other = getUserById(otherId);
+          const role = m.hostId === currentUser.id ? 'Host' : 'Invited';
+          const statusClass = `status-${m.status}`;
+          const statusText =
+            m.status === 'scheduled'
+              ? 'Confirmed'
+              : m.status === 'pending'
+                ? 'Pending'
+                : m.status === 'completed'
+                  ? 'Completed'
+                  : 'Cancelled';
+
+          let actions = '';
+          if (m.status === 'pending' && m.participantId === currentUser.id) {
+            actions = `
+              <button type="button" class="btn btn-primary btn-sm" data-accept="${escapeHtml(m.id)}">Accept</button>
+              <button type="button" class="btn btn-danger btn-sm" data-decline="${escapeHtml(m.id)}">Decline</button>
+            `;
+          } else if (m.status === 'scheduled' || m.status === 'pending') {
+            actions = `
+              <a class="btn btn-primary btn-sm" href="./video-call.html?room=${encodeURIComponent(m.roomId)}&meetingId=${encodeURIComponent(m.id)}">${m.hostId === currentUser.id ? 'Start Meeting' : 'Join Meeting'}</a>
+              <button type="button" class="btn btn-secondary btn-sm" data-decline="${escapeHtml(m.id)}">Cancel</button>
+            `;
+          } else {
+            actions = `<a class="btn btn-secondary btn-sm" href="./profile.html?id=${encodeURIComponent(otherId)}">View Partner</a>`;
+          }
+
+          return `<article class="meeting-card">
+            <div class="meeting-main">
+              ${renderAvatarHtml(other, 'avatar-md')}
+              <div class="meeting-info">
+                <h3>${escapeHtml(m.title)}</h3>
+                <div class="meta-line">
+                  <span>with ${escapeHtml(other?.name || 'Partner')}</span>
+                  <span class="meta-sep">·</span>
+                  <span>${escapeHtml(formatMeetingDate(m.scheduledAt))}</span>
+                  <span class="meta-sep">·</span>
+                  <span class="tabular-nums">${m.durationMinutes} min</span>
+                  <span class="meta-sep">·</span>
+                  <span>${role}</span>
+                </div>
+                <div class="meeting-room">Room ID: ${escapeHtml(m.roomId)}</div>
+              </div>
+            </div>
+            <div class="meeting-actions">
+              <span class="status-label ${statusClass}" style="margin-right:6px">${statusText}</span>
+              ${actions}
+            </div>
+          </article>`;
+        })
+        .join('');
+
+      host.querySelectorAll('[data-accept]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          acceptMeeting(btn.getAttribute('data-accept'));
+          showToast('Meeting invitation accepted.', 'success');
+          activeTab = 'upcoming';
+          document.querySelectorAll('[data-tab]').forEach((b) => b.classList.toggle('active', b.getAttribute('data-tab') === 'upcoming'));
+          renderMeetings();
+        });
+      });
+
+      host.querySelectorAll('[data-decline]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          declineMeeting(btn.getAttribute('data-decline'));
+          showToast('Meeting cancelled.', 'info');
+          renderMeetings();
+        });
+      });
+    }
+
+    document.getElementById('newMeetingForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        await scheduleMeeting({
+          hostId: currentUser.id,
+          participantId: partnerSelect.value,
+          title: document.getElementById('mtgTitle').value.trim(),
+          notes: document.getElementById('mtgNotes').value.trim(),
+          scheduledAt: document.getElementById('mtgDateTime').value,
+          durationMinutes: document.getElementById('mtgDuration').value,
+        });
+        closeModal('newMeetingModal');
+        document.getElementById('mtgTitle').value = '';
+        document.getElementById('mtgNotes').value = '';
+        showToast('Meeting created with unique Jitsi Meet room.', 'success');
+        activeTab = 'upcoming';
+        document.querySelectorAll('[data-tab]').forEach((b) => b.classList.toggle('active', b.getAttribute('data-tab') === 'upcoming'));
+        renderMeetings();
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    });
+
+    renderMeetings();
+  </script>
+</body>
+</html>
