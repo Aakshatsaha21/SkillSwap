@@ -1,25 +1,31 @@
+
 import { GoogleGenAI } from '@google/genai';
 
 const MODEL_NAME = 'gemini-helium';
-<<<<<<< HEAD
 const REQUEST_TIMEOUT_MS = 40000;
-=======
-const REQUEST_TIMEOUT_MS = 20000;
->>>>>>> fcb60b8 (First commit)
 
 let aiClient = null;
 
 function getGeminiClient() {
   const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey || apiKey === 'MY_GEMINI_API_KEY' || apiKey === 'your_gemini_api_key') {
+
+  if (
+    !apiKey ||
+    apiKey === 'MY_GEMINI_API_KEY' ||
+    apiKey === 'your_gemini_api_key'
+  ) {
     return null;
   }
+
   if (!aiClient) {
     aiClient = new GoogleGenAI({
       apiKey,
-      httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
+      httpOptions: {
+        headers: { 'User-Agent': 'aistudio-build' },
+      },
     });
   }
+
   return aiClient;
 }
 
@@ -29,6 +35,7 @@ export function isGeminiConfigured() {
 
 async function runWithTimeout(promise, timeoutMs = REQUEST_TIMEOUT_MS) {
   let timer;
+
   const timeoutPromise = new Promise((_, reject) => {
     timer = setTimeout(() => {
       const err = new Error('AI request timed out. Please try again.');
@@ -45,7 +52,6 @@ async function runWithTimeout(promise, timeoutMs = REQUEST_TIMEOUT_MS) {
   }
 }
 
-<<<<<<< HEAD
 function stripJsonFences(raw) {
   return String(raw || '')
     .trim()
@@ -55,20 +61,29 @@ function stripJsonFences(raw) {
 }
 
 function normalizeAiError(err) {
-  if (err?.code === 'GEMINI_NOT_CONFIGURED' || err?.code === 'AI_TIMEOUT' || err?.code === 'AI_PARSE_ERROR') {
+  if (
+    err?.code === 'GEMINI_NOT_CONFIGURED' ||
+    err?.code === 'AI_TIMEOUT' ||
+    err?.code === 'AI_PARSE_ERROR'
+  ) {
     return err;
   }
+
   const status = Number(err?.status || err?.statusCode) || 502;
   const msg = String(err?.message || '');
+
   const wrapped = new Error(
     status === 429
       ? 'AI rate limit or quota reached. Please wait a moment and try again.'
-      : status === 400 || status === 403 || /API_KEY_INVALID|PERMISSION_DENIED/i.test(msg)
+      : status === 400 ||
+          status === 403 ||
+          /API_KEY_INVALID|PERMISSION_DENIED/i.test(msg)
         ? 'Gemini API key is invalid or unauthorized on the server.'
         : status === 504
           ? 'AI request timed out. Please try again.'
           : 'Gemini AI service is temporarily unavailable. Please try again.'
   );
+
   wrapped.statusCode = status >= 400 && status < 600 ? status : 502;
   wrapped.code =
     status === 429
@@ -76,18 +91,29 @@ function normalizeAiError(err) {
       : status === 400 || status === 403
         ? 'AI_AUTH_ERROR'
         : 'AI_UPSTREAM_ERROR';
+
   return wrapped;
 }
 
 function isRetryableError(err) {
   const status = Number(err?.status || err?.statusCode) || 0;
-  return status === 429 || status === 500 || status === 502 || status === 503 || status === 504;
+
+  return (
+    status === 429 ||
+    status === 500 ||
+    status === 502 ||
+    status === 503 ||
+    status === 504
+  );
 }
 
-=======
->>>>>>> fcb60b8 (First commit)
-async function generateStructuredJson({ systemInstruction, prompt, schema }) {
+async function generateStructuredJson({
+  systemInstruction,
+  prompt,
+  schema,
+}) {
   const ai = getGeminiClient();
+
   if (!ai) {
     const err = new Error(
       'GEMINI_API_KEY is not configured on the server. Using local deterministic matching results.'
@@ -97,8 +123,8 @@ async function generateStructuredJson({ systemInstruction, prompt, schema }) {
     throw err;
   }
 
-<<<<<<< HEAD
   let lastErr;
+
   for (let attempt = 0; attempt < 2; attempt += 1) {
     try {
       const call = ai.interactions.create({
@@ -116,8 +142,11 @@ async function generateStructuredJson({ systemInstruction, prompt, schema }) {
 
       const interaction = await runWithTimeout(call);
       const raw = stripJsonFences(interaction.output_text);
+
       if (!raw) {
-        const err = new Error('Empty response received from Gemini. Please try again.');
+        const err = new Error(
+          'Empty response received from Gemini. Please try again.'
+        );
         err.statusCode = 502;
         err.code = 'AI_EMPTY_RESPONSE';
         throw err;
@@ -126,57 +155,39 @@ async function generateStructuredJson({ systemInstruction, prompt, schema }) {
       try {
         return JSON.parse(raw);
       } catch {
-        const err = new Error('Received an incomplete response from Gemini. Please try again.');
+        const err = new Error(
+          'Received an incomplete response from Gemini. Please try again.'
+        );
         err.statusCode = 502;
         err.code = 'AI_PARSE_ERROR';
         throw err;
       }
     } catch (err) {
       lastErr = err;
-      console.error(`[Gemini Error] attempt ${attempt + 1}:`, err?.status || err?.statusCode || '', err?.message || err);
+
+      console.error(
+        `[Gemini Error] attempt ${attempt + 1}:`,
+        err?.status || err?.statusCode || '',
+        err?.message || err
+      );
+
       if (attempt === 0 && isRetryableError(err)) {
         await new Promise((resolve) => setTimeout(resolve, 900));
         continue;
       }
+
       throw normalizeAiError(err);
     }
   }
+
   throw normalizeAiError(lastErr);
-=======
-  const call = ai.interactions.create({
-    model: MODEL_NAME,
-    system_instruction: systemInstruction,
-    input: prompt,
-    store: false,
-    generation_config: { thinking_level: 'low' },
-    response_format: {
-      type: 'text',
-      mime_type: 'application/json',
-      schema,
-    },
-  });
-
-  const interaction = await runWithTimeout(call);
-  const raw = interaction.output_text?.trim();
-  if (!raw) {
-    const err = new Error('Empty response received from Gemini.');
-    err.statusCode = 502;
-    err.code = 'AI_EMPTY_RESPONSE';
-    throw err;
-  }
-
-  try {
-    return JSON.parse(raw);
-  } catch {
-    const err = new Error('Malformed JSON response from Gemini.');
-    err.statusCode = 502;
-    err.code = 'AI_PARSE_ERROR';
-    throw err;
-  }
->>>>>>> fcb60b8 (First commit)
 }
 
-export async function explainSkillMatch(currentUser, partnerUser, matchResult) {
+export async function explainSkillMatch(
+  currentUser,
+  partnerUser,
+  matchResult
+) {
   const schema = {
     type: 'object',
     properties: {
@@ -189,7 +200,13 @@ export async function explainSkillMatch(currentUser, partnerUser, matchResult) {
       projectIdea: { type: 'string' },
       firstMessageOpener: { type: 'string' },
     },
-    required: ['headline', 'explanation', 'exchangePlan', 'projectIdea', 'firstMessageOpener'],
+    required: [
+      'headline',
+      'explanation',
+      'exchangePlan',
+      'projectIdea',
+      'firstMessageOpener',
+    ],
   };
 
   const prompt = [
@@ -280,7 +297,11 @@ export async function generateRecommendations(currentUser, rankedMatches) {
   });
 }
 
-export async function generateLearningRoadmap(currentUser, targetSkill, partnerUser) {
+export async function generateLearningRoadmap(
+  currentUser,
+  targetSkill,
+  partnerUser
+) {
   const schema = {
     type: 'object',
     properties: {
@@ -346,7 +367,13 @@ export async function generateProfileSuggestions(currentUser) {
         items: { type: 'string' },
       },
     },
-    required: ['bioDraft', 'improvements', 'suggestedTeachSkills', 'suggestedLearnSkills', 'projectIdeas'],
+    required: [
+      'bioDraft',
+      'improvements',
+      'suggestedTeachSkills',
+      'suggestedLearnSkills',
+      'projectIdeas',
+    ],
   };
 
   const prompt = [
